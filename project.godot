@@ -1,0 +1,32 @@
+config_version=5
+
+[application]
+config/name="Santa's Big Night"
+run/main_scene="res://scenes/ui/main_menu.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[autoload]
+Controls="*res://src/core/controls.gd"
+Game="*res://src/core/game.gd"
+Audio="*res://src/core/audio.gd"
+
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1440
+window/size/window_height_override=810
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[gui]
+theme/custom_font="res://assets/fonts/lilita_one_regular.ttf"
+
+[layer_names]
+3d_physics/layer_1="world"
+3d_physics/layer_2="player"
+3d_physics/layer_3="pickups"
+3d_physics/layer_4="hazards"
+
+[rendering]
+anti_aliasing/quality/msaa_3d=1
+textures/vram_compression/import_etc2_astc=true

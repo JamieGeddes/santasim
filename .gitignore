@@ -1,0 +1,5 @@
+.godot/
+.DS_Store
+build/
+*.blend1
+.claude/settings.local.json
