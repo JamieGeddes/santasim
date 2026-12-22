@@ -32,6 +32,15 @@ func _exit_tree() -> void:
 		voice.stop()
 
 
+## A hidden browser tab stops running the game but would keep playing its music.
+func _notification(what: int) -> void:
+	if OS.has_feature("web"):
+		if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+			AudioServer.set_bus_mute(0, true)
+		elif what == NOTIFICATION_WM_WINDOW_FOCUS_IN:
+			AudioServer.set_bus_mute(0, false)
+
+
 func apply_volumes() -> void:
 	for pair in [["Music", "music"], ["SFX", "sfx"]]:
 		var volume := float(Game.settings[pair[1]])

@@ -50,8 +50,9 @@ func _build_ui() -> void:
 		_play,
 		UiKit.button("Settings", _settings.open),
 		UiKit.button("How to Play", _how.open),
-		UiKit.button("Quit", _quit),
 	]
+	if not OS.has_feature("web"):
+		buttons.append(UiKit.button("Quit", _quit))
 	for button in buttons:
 		button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		column.add_child(button)

@@ -125,7 +125,7 @@ static func _key_for(name_of_action: String) -> Key:
 			if event is InputEventKey:
 				if event.keycode != KEY_NONE:
 					return event.keycode
-				if DisplayServer.get_name() == "headless":
+				if DisplayServer.get_name() in ["headless", "web"]:  # Neither can look up the layout.
 					return event.physical_keycode
 				var local := DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
 				return local if local != KEY_NONE else event.physical_keycode
