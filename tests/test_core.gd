@@ -57,6 +57,18 @@ func test_save_round_trip() -> String:
 	return "" if Game.is_unlocked("city") and not Game.is_unlocked("coast") else "unlocks are wrong"
 
 
+func test_web_keys_avoid_browser_shortcuts() -> String:
+	if Controls.brake_key(true) in [KEY_CTRL, KEY_ALT, KEY_META]:
+		return "slow down uses a browser modifier key"
+	for action in InputMap.get_actions():
+		if action.begins_with("ui_") or action == "brake":
+			continue
+		for event in InputMap.action_get_events(action):
+			if event is InputEventKey and event.physical_keycode == Controls.brake_key(true):
+				return "%s shares the web slow down key" % action
+	return ""
+
+
 func test_actions_have_pad_and_key() -> String:
 	for action in ["move_left", "primary", "secondary", "boost", "brake", "pause", "cycle_next"]:
 		if InputMap.action_get_events(action).size() < 2:

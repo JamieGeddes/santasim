@@ -18,7 +18,7 @@ func _enter_tree() -> void:
 	_axis("look_up", JOY_AXIS_RIGHT_Y, -1.0, [KEY_I])
 	_axis("look_down", JOY_AXIS_RIGHT_Y, 1.0, [KEY_K])
 	_axis("boost", JOY_AXIS_TRIGGER_RIGHT, 1.0, [KEY_SHIFT])
-	_axis("brake", JOY_AXIS_TRIGGER_LEFT, 1.0, [KEY_CTRL])
+	_axis("brake", JOY_AXIS_TRIGGER_LEFT, 1.0, [brake_key(OS.has_feature("web"))])
 	_button("primary", JOY_BUTTON_A, [KEY_SPACE])
 	_button("secondary", JOY_BUTTON_X, [KEY_E])
 	_button("cancel", JOY_BUTTON_B, [KEY_BACKSPACE])
@@ -48,6 +48,11 @@ func _input(event: InputEvent) -> void:
 	if (pad and not using_pad) or (keys and using_pad):
 		using_pad = pad
 		device_changed.emit(using_pad)
+
+
+## Browsers keep Ctrl for themselves: Ctrl+W while climbing would close the tab, and no page can prevent it.
+static func brake_key(on_web: bool) -> Key:
+	return KEY_C if on_web else KEY_CTRL
 
 
 func move_vector() -> Vector2:
