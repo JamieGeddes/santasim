@@ -2,6 +2,20 @@
 
 A family-friendly 3D Santa game for Godot 4.7. Load the sleigh, fly the world, drop presents down chimneys.
 
+**[Play it in your browser](https://jamiegeddes.github.io/santasim/)** (desktop, keyboard)
+
+![Title screen with Santa's sleigh crossing the moon](docs/screenshots/menu.jpg)
+
+## Screenshots
+
+| | |
+|---|---|
+| ![World map globe with three regions to choose from](docs/screenshots/map.jpg)<br>Choose a region | ![Santa carrying presents to the sleigh outside the depot](docs/screenshots/depot.jpg)<br>Load the sleigh at the depot |
+| ![Sleigh flying over a snowy village](docs/screenshots/village.jpg)<br>Fly over the Alpine Village | ![Sleigh parked on a city rooftop with the drop meter showing](docs/screenshots/city-drop.jpg)<br>Time the chimney drop in the Big City |
+| ![Sleigh banking over a seaside town at dusk](docs/screenshots/coast.jpg)<br>Bank over the Sunny Coast | ![Results screen with stars and totals](docs/screenshots/results.jpg)<br>Earn up to three stars |
+
+## Running from source
+
 - Play: `godot --path .` (first time: `godot --headless --path . --import`)
 - Test: `godot --headless --path . -s tests/run_tests.gd`
 - Build for the web: `tools/export_web.sh`, then `python3 -m http.server -d build/web` and open <http://localhost:8000>
@@ -25,7 +39,7 @@ Buttons are named as on an Xbox pad. The game shows PlayStation and Switch symbo
 
 ## Web version
 
-Play at <https://jamiegeddes.github.io/santasim/> with a keyboard, in a desktop browser with WebGL 2.
+The [browser version](https://jamiegeddes.github.io/santasim/) needs a keyboard and a desktop browser with WebGL 2.
 `.github/workflows/web.yml` tests and builds every pull request, and publishes `main` to GitHub Pages.
 The export is single-threaded because Pages cannot send the headers that browser threads need.
 Browsers use Godot's Compatibility renderer, so lighting differs slightly from the desktop game.
