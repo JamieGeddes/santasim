@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/regions/city_region.gd" id="1"]
+
+[node name="City" type="Node3D"]
+script = ExtResource("1")
+region_id = "city"
+
+[node name="SleighSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 58, 236)
