@@ -26,6 +26,12 @@ func _ready() -> void:
 	apply_volumes()
 
 
+func _exit_tree() -> void:
+	_music.stop()
+	for voice in _voices:
+		voice.stop()
+
+
 func apply_volumes() -> void:
 	for pair in [["Music", "music"], ["SFX", "sfx"]]:
 		var volume := float(Game.settings[pair[1]])

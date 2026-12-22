@@ -12,6 +12,10 @@ func _run() -> void:
 		printerr("Need a scene path and an output path")
 		quit(1)
 		return
+	if DisplayServer.get_name() == "headless":
+		printerr("capture.gd needs a window: run it without --headless")
+		quit(1)
+		return
 	await process_frame
 	var game := root.get_node("Game")
 	if (game.get("orders") as Array).is_empty():

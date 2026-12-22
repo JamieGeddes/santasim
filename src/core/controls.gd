@@ -25,6 +25,20 @@ func _enter_tree() -> void:
 	_button("cycle_prev", JOY_BUTTON_LEFT_SHOULDER, [KEY_Q])
 	_button("cycle_next", JOY_BUTTON_RIGHT_SHOULDER, [KEY_R])
 	_button("pause", JOY_BUTTON_START, [KEY_ESCAPE])
+	_add_menu_button("ui_accept", JOY_BUTTON_A)
+	_add_menu_button("ui_cancel", JOY_BUTTON_B)
+
+
+func _ready() -> void:
+	using_pad = not Input.get_connected_joypads().is_empty()
+	Input.joy_connection_changed.connect(_on_joy_connection_changed)
+
+
+func _on_joy_connection_changed(_device: int, _connected: bool) -> void:
+	var pad := not Input.get_connected_joypads().is_empty()
+	if pad != using_pad:
+		using_pad = pad
+		device_changed.emit(using_pad)
 
 
 func _input(event: InputEvent) -> void:
@@ -55,6 +69,15 @@ func _button(action: StringName, button: JoyButton, keys: Array) -> void:
 	var event := InputEventJoypadButton.new()
 	event.button_index = button
 	_register(action, event, keys)
+
+
+## Godot's built-in menu actions have no pad buttons by default.
+func _add_menu_button(action: StringName, button: JoyButton) -> void:
+	var event := InputEventJoypadButton.new()
+	event.button_index = button
+	event.device = -1
+	if not InputMap.action_has_event(action, event):
+		InputMap.action_add_event(action, event)
 
 
 func _register(action: StringName, pad_event: InputEvent, keys: Array) -> void:
